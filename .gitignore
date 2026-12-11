@@ -1,0 +1,22 @@
+# Governed security block - synced to every repo, never edited locally
+# ---------------------------------------------------------------------------
+# Master: Workspace-Index\templates\.gitignore
+# These patterns keep credentials, private keys and local lock state out of git. They do not
+# vary by project, so they are pushed out whole and a local edit is overwritten.
+# Anything a repo needs beyond them goes below the marker, where it is left alone.
+# Split from the single master on 2026-09-02: 18 of 36 repos were short of the old
+# master, and almost all of them were missing the certificate patterns.
+
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Repo write lock: local session state at the main checkout root, never committed.
+/.writelock
+
+# --- END GOVERNED BLOCK - repo-specific patterns below this line -------------
+
